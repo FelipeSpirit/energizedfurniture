@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "energizedfurniture:block/energy_transformer_off"
+  }
+}

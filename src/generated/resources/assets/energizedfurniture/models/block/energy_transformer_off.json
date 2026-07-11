@@ -1,0 +1,7 @@
+{
+  "parent": "energizedfurniture:block/base_energy_transformer_off",
+  "textures": {
+    "particle": "energizedfurniture:block/particle",
+    "texture": "energizedfurniture:block/energy_transformer"
+  }
+}
