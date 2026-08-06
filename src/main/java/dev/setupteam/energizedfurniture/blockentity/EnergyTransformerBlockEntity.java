@@ -85,6 +85,10 @@ public class EnergyTransformerBlockEntity extends ElectricityGeneratorBlockEntit
 	public SimpleEnergyHandler getStorage() {
 		return storage;
 	}
+	
+	public void setStorage(int energy) {
+		this.storage.set(energy);
+	}
 
 	@Override
 	protected void saveAdditional(ValueOutput output) {
