@@ -1,5 +1,7 @@
 package dev.setupteam.energizedfurniture.block;
 
+import java.util.List;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.mrcrayfish.furniture.refurbished.block.ElectricityGeneratorBlock;
@@ -9,12 +11,19 @@ import dev.setupteam.energizedfurniture.blockentity.EnergyTransformerBlockEntity
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootParams.Builder;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
 public class EnergyTransformerBlock extends ElectricityGeneratorBlock {
@@ -37,6 +46,51 @@ public class EnergyTransformerBlock extends ElectricityGeneratorBlock {
 			vec = vec.add(pos.getX(), pos.getY(), pos.getZ()).add(0.5, 0, 0.5);
 			level.addParticle(ParticleTypes.SMOKE, vec.x, vec.y, vec.z, 0, 0, 0);
 			level.addParticle(ParticleTypes.SMOKE, vec.x, vec.y, vec.z, 0, 0, 0);
+		}
+	}
+	
+	@Override
+	protected List<ItemStack> getDrops(BlockState state, Builder params) {
+		List<ItemStack> drops = super.getDrops(state, params);
+		
+		BlockEntity blockEntity = params.getParameter(LootContextParams.BLOCK_ENTITY);
+		
+		if(blockEntity instanceof EnergyTransformerBlockEntity transformerBE) {
+			int energy = transformerBE.getStorage().getAmountAsInt();
+			
+			if(energy > 0) {
+				drops.forEach(stack -> {
+					if(stack.is(this.asItem())) {
+						CompoundTag tag = new CompoundTag();
+						tag.putInt("Energy", energy);
+						stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+					}
+				});
+			}
+		}
+		
+		return drops;
+	}
+	
+	@Override
+	public void setPlacedBy(Level level, BlockPos pos, BlockState state,
+			@org.jspecify.annotations.Nullable LivingEntity by, ItemStack itemStack) {
+		super.setPlacedBy(level, pos, state, by, itemStack);
+		
+		if(!level.isClientSide()) {
+			BlockEntity blockEntity = level.getBlockEntity(pos);
+			
+			if(blockEntity instanceof EnergyTransformerBlockEntity transformerBE) {
+				CustomData customData = itemStack.get(DataComponents.CUSTOM_DATA);
+				
+				if(customData != null) {
+					CompoundTag tag = customData.copyTag();
+					
+					if(tag.contains("Energy")) {
+						transformerBE.setStorage(tag.getInt("Energy").orElse(0));
+					}
+				}
+			}
 		}
 	}
 }
