@@ -7,9 +7,11 @@ import com.mrcrayfish.furniture.refurbished.blockentity.IPowerSwitch;
 import com.mrcrayfish.furniture.refurbished.inventory.IPowerSwitchMenu;
 import com.mrcrayfish.furniture.refurbished.inventory.SimpleContainerMenu;
 import com.mrcrayfish.furniture.refurbished.inventory.slot.FuelSlot;
+import com.mrcrayfish.furniture.refurbished.platform.Services;
 
 import dev.setupteam.energizedfurniture.blockentity.EnergyTransformerBlockEntity;
 import dev.setupteam.energizedfurniture.core.EFMenuTypes;
+
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -18,11 +20,9 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 
 public class EnergyTransformerMenu extends SimpleContainerMenu implements IPowerSwitchMenu {
 	private final ContainerData data;
-	private final Level level;
 	
 	public final Point fuelPos = new Point(17, 25);
 	public final Point statusPos = new Point(75, 29);
@@ -38,8 +38,7 @@ public class EnergyTransformerMenu extends SimpleContainerMenu implements IPower
 		checkContainerDataCount(data, 9);
 		container.startOpen(playerInventory.player);
 		this.data = data;
-		this.level = playerInventory.player.level();
-		this.addSlot(new FuelSlot(container, this.level, 0, fuelPos.x, fuelPos.y + 17));
+		this.addSlot(new FuelSlot(container, 0, fuelPos.x, fuelPos.y + 17));
 		this.addPlayerInventorySlots(8, 104, playerInventory);
 		this.addDataSlots(data);
 	}
@@ -80,7 +79,7 @@ public class EnergyTransformerMenu extends SimpleContainerMenu implements IPower
 	}
 
 	private boolean isFuel(ItemStack stack) {
-		return this.level.fuelValues().isFuel(stack);
+		return Services.ITEM.getBurnTime(stack, null) > 0;
 	}
 
 	public int getEnergy() {

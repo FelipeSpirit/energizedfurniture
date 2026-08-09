@@ -1,26 +1,25 @@
-# Energized Furniture
 
-**Energized Furniture** is a utility mod for **MrCrayfish's Furniture Refurbished**. It adds a single transformer block that accepts **FE (Forge Energy)** and converts it into **Watts**.
+Installation information
+=======
 
-This block acts as a bridge, allowing you to power specific systems using your FE infrastructure.
+This template repository can be directly cloned to get you started with a new
+mod. Simply create a new repository cloned from this one, by following the
+instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
 
----
+Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
 
-## 📋 Requirements
-* **NeoForge:** 26.1.2
-* **MrCrayfish's Furniture Refurbished:** Required base mod.
+If at any point you are missing libraries in your IDE, or you've run into problems you can
+run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
+{this does not affect your code} and then start the process again.
 
-## 🚀 Installation
-1. Install **NeoForge** (26.1.2).
-2. Add both **MrCrayfish's Furniture Refurbished** and **Energized Furniture** to your `/mods` folder.
-3. Launch the game.
+Mapping Names:
+============
+By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
+in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
+license. For the latest license text, refer to the mapping file itself, or the reference copy here:
+https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
 
-## 🧪 Compatibility
-* This mod has been tested and is compatible with **Powah**.
-
-## ⚖️ Credits & Assets
-* The textures used in this mod are modifications of the original assets from MrCrayfish's Furniture Refurbished.
-* The code is adapted from the source code of MrCrayfish's Furniture Refurbished.
-
----
-**Developed by:** FelipeSpirit
+Additional Resources: 
+==========
+Community Documentation: https://docs.neoforged.net/  
+NeoForged Discord: https://discord.neoforged.net/

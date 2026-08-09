@@ -15,8 +15,7 @@ import net.minecraft.world.level.material.MapColor;
 public class EFBlocks {
 	public static final RegistryEntry<EnergyTransformerBlock> ENERGY_TRANSFORMER = RegistryEntry.blockWithItem(
 			Utils.id("energy_transformer"),
-			properties -> new EnergyTransformerBlock(MetalType.LIGHT, properties),
-			() -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE)
+			() -> new EnergyTransformerBlock(MetalType.LIGHT, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE)
 					.instrument(NoteBlockInstrument.IRON_XYLOPHONE).strength(5.0F, 6.0F).requiresCorrectToolForDrops()
-					.forceSolidOn());
+					.forceSolidOn()));
 }

@@ -4,12 +4,12 @@ import dev.setupteam.energizedfurniture.EFConstants;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 
 public class Utils {
-	public static Identifier id(String name) {
-		return Identifier.fromNamespaceAndPath(EFConstants.MODID, name);
+	public static ResourceLocation id(String name) {
+		return ResourceLocation.fromNamespaceAndPath(EFConstants.MODID, name);
 	}
 	
 	public static MutableComponent translation(String category, String path, Object... params) {

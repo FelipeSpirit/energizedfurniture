@@ -18,7 +18,7 @@ import java.util.concurrent.CompletableFuture;
 public class BlockTagsProvider extends IntrinsicHolderTagsProvider<Block> {
 	public BlockTagsProvider(PackOutput output, CompletableFuture<Provider> lookupProvider) {
 		super(output, Registries.BLOCK, lookupProvider,
-				block -> BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow(), EFConstants.MODID);
+				block -> BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow(), EFConstants.MODID, null);
 	}
 
 	@Override

@@ -56,7 +56,7 @@ public class EnergyTransformerBlock extends ElectricityGeneratorBlock {
 		BlockEntity blockEntity = params.getParameter(LootContextParams.BLOCK_ENTITY);
 		
 		if(blockEntity instanceof EnergyTransformerBlockEntity transformerBE) {
-			int energy = transformerBE.getStorage().getAmountAsInt();
+			int energy = transformerBE.getStorage().getEnergyStored();
 			
 			if(energy > 0) {
 				drops.forEach(stack -> {
@@ -74,7 +74,7 @@ public class EnergyTransformerBlock extends ElectricityGeneratorBlock {
 	
 	@Override
 	public void setPlacedBy(Level level, BlockPos pos, BlockState state,
-			@org.jspecify.annotations.Nullable LivingEntity by, ItemStack itemStack) {
+			LivingEntity by, ItemStack itemStack) {
 		super.setPlacedBy(level, pos, state, by, itemStack);
 		
 		if(!level.isClientSide()) {
@@ -87,7 +87,7 @@ public class EnergyTransformerBlock extends ElectricityGeneratorBlock {
 					CompoundTag tag = customData.copyTag();
 					
 					if(tag.contains("Energy")) {
-						transformerBE.setStorage(tag.getInt("Energy").orElse(0));
+						transformerBE.setStorage(tag.getInt("Energy"));
 					}
 				}
 			}

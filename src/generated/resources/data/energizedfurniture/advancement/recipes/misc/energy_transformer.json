@@ -1,16 +1,6 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_electricity_generator": {
-      "conditions": {
-        "items": [
-          {
-            "items": "refurbished_furniture:light_electricity_generator"
-          }
-        ]
-      },
-      "trigger": "minecraft:inventory_changed"
-    },
     "has_redstone": {
       "conditions": {
         "items": [
@@ -31,8 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_redstone",
-      "has_electricity_generator"
+      "has_redstone"
     ]
   ],
   "rewards": {

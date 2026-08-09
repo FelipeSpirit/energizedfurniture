@@ -2,13 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": "minecraft:gold_ingot",
-    "C": "minecraft:copper_block",
+    "A": {
+      "item": "minecraft:gold_ingot"
+    },
+    "C": {
+      "item": "minecraft:copper_block"
+    },
     "G": [
-      "refurbished_furniture:light_electricity_generator",
-      "refurbished_furniture:dark_electricity_generator"
+      {
+        "item": "refurbished_furniture:light_electricity_generator"
+      },
+      {
+        "item": "refurbished_furniture:dark_electricity_generator"
+      }
     ],
-    "R": "minecraft:redstone"
+    "R": {
+      "item": "minecraft:redstone"
+    }
   },
   "pattern": [
     "CAC",
@@ -16,6 +26,7 @@
     "RGR"
   ],
   "result": {
+    "count": 1,
     "id": "energizedfurniture:energy_transformer"
   }
 }
